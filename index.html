@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2546cf">
+<title>Binary Finger Counting: Count to 1023 on Two Hands</title>
+<meta name="description" content="Learn to count in binary on your fingers. Watch two 3D hands count from 0 to 1023, set your own speed, pause, and skip back or forward to practise.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Binary Finger Counting: Count to 1023 on Two Hands">
+<meta property="og:description" content="Learn to count in binary on your fingers. Watch two 3D hands count from 0 to 1023, set your own speed, pause, and skip back or forward to practise.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232546cf'/><rect x='8' y='15' width='5' height='10' rx='2.5' fill='%23f3efe6'/><rect x='18' y='6' width='5' height='19' rx='2.5' fill='%23ffb01f'/></svg>">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<h1 class="unseen">Binary finger counting</h1>
+<p class="unseen">Each finger is one binary digit. A raised finger is 1 and a folded finger is 0, so two hands can count from 0 to 1023. From left to right the fingers are worth 512, 256, 128, 64, 32, 16, 8, 4, 2 and 1.</p>
+<noscript><p class="notice">This page needs JavaScript to draw the hands.</p></noscript>
+<p class="notice" id="unsupported" hidden>Your browser can't show 3D graphics. Try turning on hardware acceleration, or use another browser.</p>
+<canvas id="stage" role="img" aria-label="Two hands counting from 0 to 1023 in binary. The right thumb is 1, the left thumb is 512."></canvas>
+<div class="speed">
+  <output id="pace" for="speed"></output>
+  <button id="back" type="button" aria-label="Back 10 seconds"><svg viewBox="0 0 32 32" aria-hidden="true"><g><path d="M15 6.2h1A11.4 11.4 0 1 1 6.1 11.9"/><path d="M18.2 2.4 14.4 6.2l3.8 3.8"/></g><text x="16" y="21.7">10</text></svg></button>
+  <input id="speed" type="range" min="0" max="100" step="1" aria-label="Counting speed">
+  <button id="forward" type="button" aria-label="Forward 10 seconds"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="matrix(-1 0 0 1 32 0)"><path d="M15 6.2h1A11.4 11.4 0 1 1 6.1 11.9"/><path d="M18.2 2.4 14.4 6.2l3.8 3.8"/></g><text x="16" y="21.7">10</text></svg></button>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

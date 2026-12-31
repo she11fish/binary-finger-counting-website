@@ -1,0 +1,51 @@
+html, body { margin: 0; height: 100%; background: #2546cf; overflow: hidden; overscroll-behavior: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .7s ease-out; -webkit-tap-highlight-color: transparent; }
+canvas.ready { opacity: 1; }
+[hidden] { display: none !important; }
+
+/* Read by screen readers and search engines. */
+.unseen { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.notice {
+  position: fixed; z-index: 1; inset: 40% 24px auto; margin: 0; text-align: center; text-wrap: balance;
+  color: #fff; font: 500 18px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+.speed {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  width: min(460px, calc(100vw - 32px));
+  display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 2px 12px;
+  color: #fff; font: 500 16px/1.4 ui-rounded, "SF Pro Rounded", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none;
+}
+output { grid-column: 1 / -1; text-align: center; }
+button {
+  width: 48px; height: 48px; padding: 7px; border: 0; border-radius: 50%; background: none; color: inherit;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .15s ease-out;
+}
+button:active { transform: scale(.9); }
+button:focus-visible { outline: 2px solid #fff; outline-offset: -1px; }
+@media (hover: hover) { button:hover { background: rgb(255 255 255 / .14); } }
+svg { display: block; width: 100%; height: 100%; }
+path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+text { fill: currentColor; font: 700 11px/1 "Segoe UI", system-ui, sans-serif; text-anchor: middle; }
+input[type=range] {
+  --fill: 50%;
+  appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0;
+  background: none; cursor: grab; touch-action: none; border-radius: 22px;
+}
+input[type=range]:active { cursor: grabbing; }
+input[type=range]:focus { outline: none; }
+input[type=range]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* The filled part ends under the middle of the thumb. */
+input::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, #fff var(--fill), rgb(255 255 255 / .32) var(--fill));
+}
+input::-moz-range-track { height: 6px; border-radius: 3px; background: rgb(255 255 255 / .32); }
+input::-moz-range-progress { height: 6px; border-radius: 3px; background: #fff; }
+input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%;
+  background: #fff; border: 0; box-shadow: 0 2px 6px rgb(8 18 80 / .4); transition: transform .15s ease-out;
+}
+input::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 2px 6px rgb(8 18 80 / .4); }
+input:active::-webkit-slider-thumb { transform: scale(1.15); }
